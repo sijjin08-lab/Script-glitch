@@ -1,0 +1,122 @@
+--========================================
+-- ILYAS SCRIPT GLITCH
+-- OWNER: ILYAS
+-- PREMIUM NEON UI
+-- Roblox Studio - LocalScript
+--========================================
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "IlyasGlitch"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function corner(obj, radius)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, radius)
+    c.Parent = obj
+end
+
+-- WELCOME ANIMATION
+local welcome = Instance.new("TextLabel")
+welcome.Size = UDim2.fromScale(1, 0.2)
+welcome.Position = UDim2.fromScale(0, 0.4)
+welcome.BackgroundTransparency = 1
+welcome.Text = "WELCOME TO ILYAS GLITCH"
+welcome.TextColor3 = Color3.fromRGB(80, 210, 255)
+welcome.TextTransparency = 1
+welcome.TextScaled = true
+welcome.Font = Enum.Font.GothamBlack
+welcome.Parent = gui
+
+TweenService:Create(welcome, TweenInfo.new(1), {
+    TextTransparency = 0
+}):Play()
+
+task.wait(2)
+
+TweenService:Create(welcome, TweenInfo.new(1), {
+    TextTransparency = 1,
+    Position = UDim2.fromScale(0, 0.25)
+}):Play()
+
+task.wait(1)
+
+-- FLOATING ICON
+local icon = Instance.new("TextButton")
+icon.Size = UDim2.fromOffset(55, 55)
+icon.Position = UDim2.new(0, 20, 0.5, 0)
+icon.BackgroundColor3 = Color3.fromRGB(20, 30, 65)
+icon.Text = "⚡"
+icon.TextSize = 28
+icon.Parent = gui
+corner(icon, 50)
+
+local iconStroke = Instance.new("UIStroke")
+iconStroke.Color = Color3.fromRGB(60, 190, 255)
+iconStroke.Thickness = 2
+iconStroke.Parent = icon
+
+-- MAIN PANEL
+local panel = Instance.new("Frame")
+panel.Size = UDim2.fromOffset(280, 190)
+panel.Position = UDim2.new(0.5, -140, 0.5, -95)
+panel.BackgroundColor3 = Color3.fromRGB(10, 12, 28)
+panel.Visible = false
+panel.Parent = gui
+corner(panel, 16)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(100, 80, 255)
+stroke.Thickness = 2.5
+stroke.Parent = panel
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 55)
+title.BackgroundTransparency = 1
+title.Text = "ILYAS SCRIPT GLITCH"
+title.TextColor3 = Color3.fromRGB(100, 200, 255)
+title.Font = Enum.Font.GothamBlack
+title.TextSize = 17
+title.Parent = panel
+
+local function makeButton(name, y, color)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0.82, 0, 0, 45)
+    b.Position = UDim2.new(0.09, 0, 0, y)
+    b.BackgroundColor3 = color
+    b.Text = name
+    b.TextColor3 = Color3.new(1,1,1)
+    b.Font = Enum.Font.GothamBlack
+    b.TextSize = 15
+    b.Parent = panel
+    corner(b, 10)
+    return b
+end
+
+local redeem = makeButton(
+    "REDEEM CODE", 65,
+    Color3.fromRGB(80, 45, 180)
+)
+
+local stop = makeButton(
+    "STOP REDEEM CODE", 120,
+    Color3.fromRGB(25, 100, 160)
+)
+
+icon.MouseButton1Click:Connect(function()
+    panel.Visible = not panel.Visible
+end)
+
+-- Connect these buttons to your own game's
+-- server-authorized redemption system.
+redeem.MouseButton1Click:Connect(function()
+    print("Redeem requested")
+end)
+
+stop.MouseButton1Click:Connect(function()
+    print("Redeem stopped")
+end)
